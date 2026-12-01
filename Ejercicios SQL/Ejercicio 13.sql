@@ -24,7 +24,7 @@ JOIN detalle_pedido AS dp ON pr.pk_producto = dp.fk_producto
 GROUP BY pr.pk_producto, pr.nombre
 HAVING SUM(dp.cantidad) = (
  SELECT MAX(total_unidades)
- FROM (
+ FROM(
  SELECT SUM(cantidad) AS total_unidades
  FROM detalle_pedido
  GROUP BY fk_producto) AS subconsulta_totales
@@ -95,17 +95,153 @@ WHERE cantidad_en_stock <= ALL(
 
 -- Subconsultas con IN y NOT IN
 -- 11. Devuelve el nombre, apellido1 y cargo de los empleados que no representen a ningún cliente.
+SELECT nombre, apellido1, puesto
+FROM empleado
+WHERE pk_empleado NOT IN(
+ SELECT fk_representante_ventas
+ FROM cliente
+ WHERE fk_representante_ventas IS NOT NULL
+);
+
+-- 12. Devuelve un listado que muestre solamente los clientes que no han realizado ningún pago.
+SELECT *
+FROM cliente
+WHERE pk_cliente NOT IN(
+ SELECT fk_cliente
+ FROM pago
+ WHERE fk_cliente IS NOT NULL
+);
+
+-- 13. Devuelve un listado que muestre solamente los clientes que sí han realizado algún pago.
+
+SELECT *
+FROM cliente
+WHERE pk_cliente IN(
+ SELECT fk_cliente
+ FROM pago
+ WHERE fk_cliente IS NOT NULL
+);
+
+-- 14.Devuelve un listado de los productos que nunca han aparecido en un pedido.
+SELECT *
+FROM producto
+WHERE pk_producto NOT IN(
+ SELECT fk_producto
+ FROM detalle_pedido
+ WHERE fk_producto IS NOT NULL
+);
+
+-- 15.Devuelve el nombre, apellidos, puesto y teléfono de la oficina de aquellos empleados que no sean representante de ventas de ningún cliente.
+
+SELECT CONCAT(e.nombre, ' ', e.apellido1, ' ', COALESCE(e.apellido2, '')) AS nombre_completo, e.puesto, o.telefono AS telefono_oficina
+FROM empleado AS e
+JOIN oficina AS o ON o.pk_oficina = e.fk_oficina
+WHERE e.pk_empleado NOT IN(
+ SELECT fk_representante_ventas
+ FROM cliente
+ WHERE fk_representante_ventas IS NOT NULL
+);
+
+-- 16. Devuelve las oficinas donde no trabajan ninguno de los empleados que hayan
+-- sido los representantes de ventas de algún cliente que haya realizado la compra
+-- de algún producto de la gama Frutales.
+
+SELECT *
+FROM oficina
+WHERE pk_oficina NOT IN(
+ SELECT em.fk_oficina
+ FROM empleado AS em
+ JOIN cliente AS cl ON cl.fk_representante_ventas = em.pk_empleado
+ JOIN pedido AS pe ON pe.fk_cliente = cl.pk_cliente
+ JOIN detalle_pedido AS dp ON dp.fk_pedido = pe.pk_pedido
+ JOIN producto AS pr ON pr.pk_producto = dp.fk_producto
+ JOIN gama_producto AS gp ON gp.pk_gama = pr.fk_gama
+ WHERE gp.gama = 'Frutales'
+);
+
+-- 17. Devuelve un listado con los clientes que han realizado algún pedido pero no han realizado ningún pago.
+
+SELECT DISTINCT cl.*
+FROM cliente AS cl
+JOIN pedido AS pe ON pe.fk_cliente = cl.pk_cliente
+WHERE cl.pk_cliente NOT IN(
+ SELECT fk_cliente
+ FROM pago
+ WHERE fk_cliente IS NOT NULL
+);
+
+-- Subconsultas con EXISTS y NOT EXISTS
+-- 18.Devuelve un listado que muestre solamente los clientes que no han realizado ningún pago.
+
+SELECT *
+FROM cliente AS cl
+WHERE NOT EXISTS(
+ SELECT 1
+ FROM pago AS pa
+ WHERE pa.fk_cliente = cl.pk_cliente
+);
+
+-- 19. Devuelve un listado que muestre solamente los clientes que sí han realizado algún pago.
+
+SELECT *
+FROM cliente AS cl
+WHERE EXISTS(
+ SELECT 1
+ FROM pago AS pa
+ WHERE pa.fk_cliente = cl.pk_cliente
+);
+
+-- 20.Devuelve un listado de los productos que nunca han aparecido en un pedido.
+
+SELECT *
+FROM producto AS pr
+WHERE NOT EXISTS(
+ SELECT 1
+ FROM detalle_pedido AS dp
+ WHERE dp.fk_producto = pr.pk_producto
+);
+
+-- 21. Devuelve un listado de los productos que han aparecido en un pedido alguna vez.
+
+SELECT *
+FROM producto AS pr
+WHERE EXISTS(
+ SELECT 1
+ FROM detalle_pedido AS dp
+ WHERE dp.fk_producto = pr.pk_producto
+);
+
+-- Common Table Expressions (WITH)
+-- 22.Elige dos subconsultas que se encuentren en la cláusula FROM y reescribelas utilizando la sintaxis moderna (con una CTE).
+
+-- 1
+
+WITH subconsulta_totales AS(
+ SELECT fk_producto, SUM(cantidad) AS total_unidades
+ FROM detalle_pedido
+ GROUP BY fk_producto
+)
+SELECT pr.nombre
+FROM producto AS pr
+JOIN subconsulta_totales AS st ON pr.pk_producto = st.fk_producto
+WHERE st.total_unidades = (
+ SELECT MAX(total_unidades)
+ FROM subconsulta_totales
+);
 
 
+-- 2
+
+WITH pagos_por_cliente AS (
+ SELECT fk_cliente, SUM(total) AS total_pagado
+ FROM pago
+ GROUP BY fk_cliente
+)
+SELECT cl.pk_cliente, cl.nombre_cliente, cl.limite_credito
+FROM cliente AS cl
+LEFT JOIN pagos_por_cliente AS ppc ON cl.pk_cliente = ppc.fk_cliente
+WHERE cl.limite_credito > COALESCE(ppc.total_pagado, 0);
 
 
-
-12. Devuelve un listado que muestre solamente los clientes que no han realizado
-ningún pago.
-13. Devuelve un listado que muestre solamente los clientes que sí han realizado algún
-pago.
-14.Devuelve un listado de los productos que nunca han aparecido en un pedido.
-15.Devuelve el nombre, apellidos, puesto y teléfono de la oficina de aquellos
-empleados que no sean representante de ventas de ningún cliente.
 
 
