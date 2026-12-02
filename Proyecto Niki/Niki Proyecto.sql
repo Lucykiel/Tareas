@@ -102,6 +102,83 @@ END //
 
 DELIMITER ;
 
+DELIMITER //
+
+CREATE TRIGGER verificar_posesion_juego_logro
+BEFORE INSERT ON logros_usuarios
+FOR EACH ROW
+BEGIN
+    DECLARE v_videojuego INT;
+    DECLARE v_posee_juego INT;
+
+    -- 1. Obtener el id del videojuego al que pertenece el logro que se intenta insertar
+    SELECT fk_videojuego INTO v_videojuego
+    FROM logros
+    WHERE pk_logro = NEW.fk_logro;
+
+    -- 2. Comprobar si el usuario tiene ese videojuego registrado en su catálogo
+    SELECT COUNT(*) INTO v_posee_juego
+    FROM catalogo_usuarios
+    WHERE fk_usuario = NEW.fk_usuario 
+      AND fk_videojuego = v_videojuego;
+
+    -- 3. Si el resultado es 0 (no lo tiene), cancelar la inserción con un error
+    IF v_posee_juego = 0 THEN
+        SIGNAL SQLSTATE '45000' 
+        SET MESSAGE_TEXT = 'Error: El usuario no posee este videojuego en su catálogo, por lo que no puede desbloquear sus logros.';
+    END IF;
+END //
+
+DELIMITER ;
+
+-- 1. Vista info_tablas (Estructura de columnas)
+CREATE OR REPLACE VIEW info_tablas AS
+SELECT 
+ TABLE_NAME AS 'Tabla',
+ COLUMN_NAME AS 'Campo',
+ DATA_TYPE AS 'Tipo',
+ CHARACTER_MAXIMUM_LENGTH AS 'Tamano',
+ COLUMN_KEY AS 'Claves',
+ COLUMN_COMMENT AS 'Comentarios del campo'
+FROM information_schema.COLUMNS
+WHERE TABLE_SCHEMA = 'plataforma_steam';
+
+SELECT * FROM info_tablas;
+
+-- 2. Vista registros_tablas (Nombre y número de registros usando UNION)
+CREATE OR REPLACE VIEW registros_tablas AS
+SELECT 'usuarios' AS Tabla, COUNT(*) AS Total_Registros FROM usuarios
+UNION
+SELECT 'catalogo_steam', COUNT(*) FROM catalogo_steam
+UNION
+SELECT 'promociones', COUNT(*) FROM promociones
+UNION
+SELECT 'logros', COUNT(*) FROM logros
+UNION
+SELECT 'logros_usuarios', COUNT(*) FROM logros_usuarios
+UNION
+SELECT 'estado_videojuego_usuarios', COUNT(*) FROM estado_videojuego_usuarios
+UNION
+SELECT 'catalogo_usuarios', COUNT(*) FROM catalogo_usuarios;
+
+SELECT * FROM registros_tablas;
+
+-- 3. Vista estructura_bbdd (Objetos, tablas, triggers y rutinas)
+CREATE OR REPLACE VIEW estructura_bbdd AS
+SELECT TABLE_NAME AS 'Objeto', TABLE_TYPE AS 'Tipo'
+FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = 'plataforma_steam'
+UNION
+SELECT EVENT_OBJECT_TABLE AS 'Tabla', TRIGGER_NAME AS 'Trigger'
+FROM information_schema.TRIGGERS
+WHERE TRIGGER_SCHEMA = 'plataforma_steam'
+UNION
+SELECT ROUTINE_NAME AS 'Objeto', ROUTINE_TYPE AS 'Tipo'
+FROM information_schema.ROUTINES
+WHERE ROUTINE_SCHEMA = 'plataforma_steam';
+
+SELECT * FROM estructura_bbdd;
+
 
 
 

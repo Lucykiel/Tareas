@@ -1,12 +1,14 @@
+USE plataforma_steam;
+
 INSERT IGNORE INTO estado_videojuego_usuarios
 (pk_estado, nombre_estado)
 VALUES
-(1, 'Cinta Azul'),
-(2, 'Terminado'),
-(3, 'Pendiente'),
-(4, 'Oculto'),
-(5, 'No Instalado'),
-(6, 'Wishlist');
+(1, 'Cinta Azul'), -- Videojuegos completados al 100%
+(2, 'Terminado'), -- Videojuegos completados, historia principal finalizada
+(3, 'Pendiente'), -- Juegos que están jugando actualmente
+(4, 'Oculto'), -- Juegos ocultos que no desean mostrar
+(5, 'No Instalado'), -- Juegos comprados pero que no están descargados en el equipo
+(6, 'Wishlist'); -- Juegos en lista de deseos para futuras compras
 
 SELECT * FROM estado_videojuego_usuarios;
 
@@ -15,20 +17,20 @@ INSERT IGNORE INTO usuarios
 (pk_usuario, alias, pais)
 VALUES
 (1, 'Lucykiel', 'Peru'),
-(2, 'KiritoSwords', 'España'),
-(3, 'Alexandro', 'Argentina'),
-(4, 'VortexApex', 'Australia'),
-(5, 'EldritchBlade', 'Bélgica'),
-(6, 'Error404Player', 'Brasil'),
-(7, 'NeonPulse', 'Canadá'),
-(8, 'ZenithGamer', 'Chile'),
-(9, 'MythicRider', 'Corea del Sur'),
-(10, 'Afk_Tacos', 'México'),
-(11, 'GlitchWave', 'Egipto'),
-(12, 'AlphaPhantom', 'Filipinas'),
-(13, 'RoninGhost', 'Japón'),
-(14, 'Procrastinador', 'Kazajistán'),
-(15, 'Dystopia_x', 'Noruega');
+(2, 'KiritoSwords', 'España'), -- Perfil: Jugador enfocado en RPGs, acción y títulos exigentes.
+(3, 'Alexandro', 'Argentina'), -- Perfil: Amante de la estrategia, simulación y gestión de recursos.
+(4, 'VortexApex', 'Australia'), -- Perfil: Muy orientado al multijugador, supervivencia y shooters.
+(5, 'EldritchBlade', 'Bélgica'), -- Perfil: Fan de los indies difíciles, juegos de terror, misterio y narrativa oscura.
+(6, 'Error404Player', 'Brasil'), -- Perfil: Jugador caótico, adicto a los roguelikes rápidos, juegos minimalistas y de romper récords.
+(7, 'NeonPulse', 'Canadá'), -- Perfil: Apasionado por la ciencia ficción, la velocidad, shooters intensos y mundos futuristas.
+(8, 'ZenithGamer', 'Chile'), -- Perfil: Fan de los grandes mundos abiertos, clásicos de estrategia y aventuras épicas a largo plazo.
+(9, 'MythicRider', 'Corea del Sur'), -- Perfil: Competitivo y disciplinado.
+(10, 'Afk_Tacos', 'México'), -- Perfil: Jugador social y relajado.
+(11, 'GlitchWave', 'Egipto'), -- Perfil: Amante de los clásicos de culto de Valve, FPS retro y juegos experimentales o de puzles.
+(12, 'AlphaPhantom', 'Filipinas'), -- Perfil: Fanático de la saga Monster Hunter, RPGs de acción y títulos con mucha progresión de equipo.
+(13, 'RoninGhost', 'Japón'), -- Perfil: Enfocado en la narrativa cinematográfica, acción estilizada y aventuras con gran dirección artística.
+(14, 'Procrastinador', 'Kazajistán'), -- Perfil: Hace honor a su nombre.
+(15, 'Dystopia_x', 'Noruega'); -- Perfil: Amante de lo postapocalíptico, el terror espacial, la supervivencia extrema y los mundos hostiles.
 
 SELECT * FROM usuarios;
 
@@ -138,6 +140,113 @@ VALUES
 ('Kingdom Two Crowns', 'Raw Fury', '2018-12-11', '1 GB', 19.99);
 
 SELECT * FROM catalogo_steam;
+
+
+INSERT IGNORE INTO promociones
+(fk_videojuego, porcentaje_descuento)
+VALUES
+(1, 20),
+(2, 50),
+(3, 75),
+(4, 30),
+(5, 60),
+(6, 40),
+(7, 80),
+(8, 25),
+(9, 50),
+(10, 35),
+(11, 75), -- Portal 2 (Clásico de Valve, descuento alto)
+(12, 80), -- Left 4 Dead 2 (Clásico multijugador muy rebajado)
+(13, 80), -- Portal (Clásico de puzles)
+(14, 60), -- Dying Light (Juego de acción/supervivencia de precio medio)
+(15, 25), -- Vampire Survivors (Juego indie muy económico, menor porcentaje)
+(16, 80), -- Half-Life 2 (Clásico histórico)
+(17, 50), -- Subnautica (Aventura de supervivencia)
+(18, 75), -- Crypt of the NecroDancer (Indie clásico con buena rebaja)
+(19, 70), -- The Witcher 3: Wild Hunt (RPG grande que suele tener excelentes ofertas)
+(20, 50), -- Slay the Spire (Roguelike de cartas muy popular)
+(21, 20),
+(22, 0),
+(23, 65),
+(24, 75),
+(25, 75),
+(26, 25),
+(27, 50),
+(28, 50),
+(29, 60),
+(30, 30),
+(31, 50),
+(32, 60),
+(33, 0),
+(34, 15),
+(35, 67),
+(36, 60),
+(37, 75),
+(38, 50),
+(39, 75),
+(40, 40),
+(41, 67),
+(42, 50),
+(43, 33),
+(44, 75),
+(45, 20),
+(46, 75),
+(47, 70),
+(48, 50),
+(49, 75),
+(50, 30),
+(51, 60),
+(52, 25),
+(53, 75),
+(54, 80),
+(55, 60),
+(56, 75),
+(57, 50),
+(58, 60),
+(59, 35),
+(60, 50),
+(61, 60),
+(62, 75),
+(63, 50),
+(64, 50),
+(65, 50),
+(66, 75),
+(67, 50),
+(68, 35),
+(69, 75),
+(70, 20),
+(71, 60),
+(72, 75),
+(73, 80),
+(74, 75),
+(75, 60),
+(76, 10),
+(77, 75),
+(78, 75),
+(79, 60),
+(80, 50),
+(81, 50),
+(82, 25),
+(83, 60),
+(84, 75),
+(85, 50),
+(86, 60),
+(87, 75),
+(88, 40),
+(89, 50),
+(90, 75),
+(91, 60),
+(92, 30),
+(93, 50),
+(94, 75),
+(95, 20),
+(96, 60),
+(97, 50),
+(98, 75),
+(99, 40),
+(100, 50);
+
+SELECT * FROM promociones;
 
 
 INSERT IGNORE INTO logros
@@ -352,7 +461,7 @@ VALUES
 (1, 4, 1),
 (1, 5, 3),
 (1, 12, 2),
-(1, 14, 6),
+(1, 14, 5),
 (1, 15, 1),
 (1, 18, 4),
 (1, 29, 3),
@@ -363,9 +472,412 @@ VALUES
 (1, 76, 4),
 (1, 82, 5),
 (1, 87, 1),
-(1, 95, 3);
+(1, 95, 3),
+(2, 1, 1),
+(2, 6, 2),
+(2, 8, 2),
+(2, 19, 3),
+(2, 24, 5),
+(2, 33, 6),
+(2, 34, 6),
+(2, 40, 2),
+(2, 42, 3),
+(2, 55, 1),
+(2, 61, 5),
+(2, 64, 2),
+(2, 68, 3),
+(2, 70, 6),
+(2, 85, 4),
+(3, 3, 1),
+(3, 11, 2),
+(3, 13, 2),
+(3, 21, 1),
+(3, 22, 3),
+(3, 31, 2),
+(3, 37, 5),
+(3, 45, 3),
+(3, 57, 3),
+(3, 58, 6),
+(3, 59, 5),
+(3, 67, 1),
+(3, 79, 3),
+(3, 81, 5),
+(3, 97, 6),
+(4, 10, 2),
+(4, 12, 5),
+(4, 17, 2),
+(4, 23, 1),
+(4, 26, 3),
+(4, 27, 1),
+(4, 38, 4),
+(4, 39, 4),
+(4, 41, 6),
+(4, 43, 3),
+(4, 44, 5),
+(4, 46, 5),
+(4, 48, 6),
+(4, 50, 3),
+(4, 99, 1),
+(5, 2, 2),   -- Baldur's Gate 3 (Terminado)
+(5, 18, 3),  -- Crypt of the NecroDancer (Pendiente)
+(5, 25, 1),  -- Celeste (Cinta Azul)
+(5, 53, 5),  -- Amnesia: The Dark Descent (No Instalado)
+(5, 55, 2),  -- Hollow Knight (Terminado)
+(5, 56, 3),  -- GRIS (Pendiente)
+(5, 60, 6),  -- Outer Wilds (Wishlist)
+(5, 71, 1),  -- Detroit: Become Human (Cinta Azul)
+(5, 77, 6),  -- The Stanley Parable (Wishlist)
+(5, 78, 4),  -- Hotline Miami (Oculto)
+(5, 82, 3),  -- Outlast (Pendiente)
+(5, 90, 5),  -- Risk of Rain Returns (No Instalado)
+(5, 91, 1),  -- Grim Dawn (Cinta Azul)
+(5, 96, 6),  -- The Binding of Isaac (Wishlist)
+(5, 100, 2), -- Kingdom Two Crowns (Terminado)
+(6, 7, 2),   -- Terraria (Terminado)
+(6, 14, 3),  -- Dying Light (Pendiente)
+(6, 15, 1),  -- Vampire Survivors (Cinta Azul)
+(6, 20, 2),  -- Slay the Spire (Terminado)
+(6, 28, 1),  -- The Binding of Isaac: Rebirth (Cinta Azul)
+(6, 29, 3),  -- Cookie Clicker (Pendiente)
+(6, 30, 1),  -- Brotato (Cinta Azul)
+(6, 42, 2),  -- Dead Cells (Terminado)
+(6, 65, 3),  -- Bloons TD 6 (Pendiente)
+(6, 75, 6),  -- Balatro (Wishlist)
+(6, 88, 5),  -- Subnautica: Below Zero (No Instalado)
+(6, 89, 4),  -- Plants vs. Zombies: Game of the Year (Oculto)
+(6, 92, 5),  -- Cat Quest (No Instalado)
+(6, 93, 6),  -- Cat Quest II (Wishlist)
+(6, 94, 6),  -- Cat Quest III (Wishlist)
+(7, 6, 1),   -- Cyberpunk 2077 (Cinta Azul)
+(7, 16, 2),  -- Half-Life 2 (Terminado)
+(7, 32, 3),  -- Code Vein (Pendiente)
+(7, 36, 1),  -- Halo: The Master Chief Collection (Cinta Azul)
+(7, 49, 2),  -- Ori and the Blind Forest (Terminado)
+(7, 62, 5),  -- BioShock Infinite (No Instalado)
+(7, 63, 3),  -- Cuphead (Pendiente)
+(7, 66, 4),  -- Mirror's Edge (Oculto)
+(7, 69, 5),  -- Just Cause 3 (No Instalado)
+(7, 83, 2),  -- Doom (Terminado)
+(7, 84, 3),  -- Battlefield 1 (Pendiente)
+(7, 86, 6),  -- Dead Space (Wishlist)
+(7, 98, 6),  -- Chained Together (Wishlist)
+(7, 12, 5),  -- Left 4 Dead 2 (No Instalado)
+(7, 50, 6),  -- BattleBit Remastered (Wishlist)
+(8, 4, 1),   -- Monster Hunter Rise (Cinta Azul)
+(8, 5, 2),   -- Fallout: New Vegas (Terminado)
+(8, 9, 3),   -- To the Moon (Pendiente)
+(8, 19, 1),  -- The Witcher 3: Wild Hunt (Cinta Azul)
+(8, 35, 2),  -- Monster Hunter World (Terminado)
+(8, 41, 3),  -- Red Dead Redemption 2 (Pendiente)
+(8, 47, 5),  -- A Way Out (No Instalado)
+(8, 51, 6),  -- Slime Rancher (Wishlist)
+(8, 52, 4),  -- Schedule I (Oculto)
+(8, 54, 3),  -- Super Meat Boy (Pendiente)
+(8, 57, 5),  -- Stellaris (No Instalado)
+(8, 59, 6),  -- Mount & Blade II: Bannerlord (Wishlist)
+(8, 73, 2),  -- Left 4 Dead (Terminado)
+(8, 74, 5),  -- Spore (No Instalado)
+(8, 80, 6),  -- Cities in Motion (Wishlist)
+(9, 1, 2),   -- Elden Ring (Terminado)
+(9, 8, 1),   -- Hades (Cinta Azul)
+(9, 20, 1),  -- Slay the Spire (Cinta Azul)
+(9, 25, 2),  -- Celeste (Terminado)
+(9, 34, 6),  -- Hades II (Wishlist)
+(9, 42, 3),  -- Dead Cells (Pendiente)
+(9, 53, 2),  -- Super Meat Boy (Terminado)
+(9, 63, 1),  -- Cuphead (Cinta Azul)
+(9, 64, 2),  -- Dark Souls III (Terminado)
+(9, 67, 3),  -- Age of Empires II: Definitive Edition (Pendiente)
+(9, 70, 3),  -- Nine Sols (Pendiente)
+(9, 76, 6),  -- Balatro (Wishlist)
+(9, 84, 5),  -- Hotline Miami (No Instalado)
+(9, 87, 3),  -- Tails of Iron (Pendiente)
+(9, 97, 6),  -- Age of Mythology: Retold (Wishlist)
+(10, 3, 1),  -- Stardew Valley (Cinta Azul)
+(10, 10, 2), -- Grand Theft Auto V (Terminado)
+(10, 12, 1), -- Left 4 Dead 2 (Cinta Azul)
+(10, 23, 3), -- Deep Rock Galactic (Pendiente)
+(10, 26, 2), -- Phasmophobia (Terminado)
+(10, 38, 1), -- Among Us (Cinta Azul)
+(10, 39, 5), -- Garry's Mod (No Instalado)
+(10, 44, 3), -- The Forest (Pendiente)
+(10, 46, 5), -- Don't Starve Together (No Instalado)
+(10, 47, 2), -- A Way Out (Terminado)
+(10, 51, 3), -- Slime Rancher (Pendiente)
+(10, 52, 6), -- Schedule I (Wishlist)
+(10, 65, 5), -- Bloons TD 6 (No Instalado)
+(10, 74, 4), -- Spore (Oculto)
+(10, 99, 6), -- Chained Together (Wishlist)
+(11, 5, 3),  -- Fallout: New Vegas (Pendiente)
+(11, 11, 1), -- Portal 2 (Cinta Azul)
+(11, 13, 2), -- Portal (Terminado)
+(11, 16, 1), -- Half-Life 2 (Cinta Azul)
+(11, 31, 2), -- Papers, Please (Terminado)
+(11, 48, 6), -- Barotrauma (Wishlist)
+(11, 60, 2), -- Outer Wilds (Terminado)
+(11, 62, 3), -- BioShock Infinite (Pendiente)
+(11, 66, 5), -- Mirror's Edge (No Instalado)
+(11, 72, 5), -- Grand Theft Auto IV (No Instalado)
+(11, 73, 4), -- Left 4 Dead (Oculto)
+(11, 78, 3), -- Borderlands 2 (Pendiente)
+(11, 83, 1), -- The Stanley Parable (Cinta Azul)
+(11, 85, 2), -- Doom (Terminado)
+(11, 91, 4), -- Plants vs. Zombies: Game of the Year (Oculto)
+(12, 4, 1),  -- Monster Hunter Rise (Cinta Azul)
+(12, 7, 2),  -- Terraria (Terminado)
+(12, 14, 2), -- Dying Light (Terminado)
+(12, 15, 3), -- Vampire Survivors (Pendiente)
+(12, 27, 2), -- Risk of Rain 2 (Terminado)
+(12, 28, 5), -- The Binding of Isaac: Rebirth (No Instalado)
+(12, 30, 3), -- Brotato (Pendiente)
+(12, 32, 3), -- Code Vein (Pendiente)
+(12, 33, 6), -- Monster Hunter Wilds (Wishlist)
+(12, 35, 1), -- Monster Hunter World (Cinta Azul)
+(12, 68, 6), -- KINGDOM HEARTS -HD 1.5+2.5 ReMIX- (Wishlist)
+(12, 75, 5), -- Titan Quest (No Instalado)
+(12, 92, 6), -- Risk of Rain Returns (Wishlist)
+(12, 93, 3), -- Grim Dawn (Pendiente)
+(12, 96, 5), -- Cat Quest III (No Instalado)
+(13, 1, 1),  -- Elden Ring (Cinta Azul)
+(13, 2, 3),  -- Baldur's Gate 3 (Pendiente)
+(13, 6, 3),  -- Cyberpunk 2077 (Pendiente)
+(13, 9, 2),  -- To the Moon (Terminado)
+(13, 19, 2), -- The Witcher 3: Wild Hunt (Terminado)
+(13, 24, 6), -- Disco Elysium (Wishlist)
+(13, 40, 1), -- God of War (Cinta Azul)
+(13, 41, 2), -- Red Dead Redemption 2 (Terminado)
+(13, 49, 2), -- Ori and the Blind Forest (Terminado)
+(13, 55, 1), -- Hollow Knight (Cinta Azul)
+(13, 56, 2), -- GRIS (Terminado)
+(13, 70, 6), -- Nine Sols (Wishlist)
+(13, 71, 3), -- Detroit: Become Human (Pendiente)
+(13, 77, 5), -- Mafia: Definitive Edition (No Instalado)
+(13, 88, 6), -- Tails of Iron 2: Whiskers of Winter (Wishlist)
+(14, 17, 5), -- Subnautica (No Instalado)
+(14, 21, 5), -- RimWorld (No Instalado)
+(14, 22, 6), -- Factorio (Wishlist)
+(14, 29, 3), -- Cookie Clicker (Pendiente)
+(14, 37, 5), -- Cities: Skylines (No Instalado)
+(14, 45, 6), -- Satisfactory (Wishlist)
+(14, 57, 5), -- Stellaris (No Instalado)
+(14, 58, 6), -- Cities: Skylines II (Wishlist)
+(14, 59, 3), -- Mount & Blade II: Bannerlord (Pendiente)
+(14, 69, 4), -- Just Cause 3 (Oculto)
+(14, 79, 5), -- XCOM 2 (No Instalado)
+(14, 80, 4), -- Cities in Motion (Oculto)
+(14, 81, 3), -- Euro Truck Simulator 2 (Pendiente)
+(14, 94, 5), -- Cat Quest (No Instalado)
+(14, 95, 6), -- Cat Quest II (Wishlist)
+(15, 5, 1),  -- Fallout: New Vegas (Cinta Azul)
+(15, 17, 2), -- Subnautica (Terminado)
+(15, 36, 5), -- Halo: The Master Chief Collection (No Instalado)
+(15, 43, 1), -- Project Zomboid (Cinta Azul)
+(15, 44, 2), -- The Forest (Terminado)
+(15, 48, 3), -- Barotrauma (Pendiente)
+(15, 50, 4), -- BattleBit Remastered (Oculto)
+(15, 54, 2), -- Amnesia: The Dark Descent (Terminado)
+(15, 61, 1), -- Metro Exodus (Cinta Azul)
+(15, 82, 2), -- Outlast (Terminado)
+(15, 86, 5), -- Battlefield 1 (No Instalado)
+(15, 89, 3), -- Dead Space (Pendiente)
+(15, 90, 6), -- Subnautica: Below Zero (Wishlist)
+(15, 98, 4), -- The Binding of Isaac (Oculto)
+(15, 100, 3); -- Kingdom Two Crowns (Pendiente)
 
 SELECT * FROM catalogo_usuarios;
+
+
+INSERT IGNORE INTO logros_usuarios
+(fk_usuario, fk_logro)
+VALUES
+(1, 7),
+(1, 8),
+(1, 9),
+(1,28),
+(1,29),
+(1,62),
+(1,63),
+(1,138),
+(1,139),
+(1,172),
+(1,173),
+(1,188),
+(2, 1),
+(2, 2),
+(2, 11),
+(2, 15),
+(2, 36),
+(2, 78),
+(2, 82),
+(2, 108),
+(2, 109),
+(2, 126),
+(2, 134),
+(2, 168),
+(3, 5),
+(3, 6),
+(3, 20),
+(3, 24),
+(3, 40),
+(3, 41),
+(3, 42),
+(3, 60),
+(3, 88),
+(3, 112),
+(3, 132),
+(3, 133),
+(3, 156),
+(4, 18),
+(4, 32),
+(4, 44),
+(4, 45),
+(4, 50),
+(4, 52),
+(4, 53),
+(4, 74),
+(4, 76),
+(4, 84),
+(4, 98),
+(4, 196),
+(4, 197),
+(5, 3),
+(5, 34),
+(5, 48),
+(5, 49),
+(5, 108),
+(5, 110),
+(5, 140),
+(5, 141),
+(5, 154),
+(5, 162),
+(5, 180),
+(5, 181),
+(5, 198),
+(6, 13),
+(6, 26),
+(6, 28),
+(6, 29),
+(6, 38),
+(6, 54),
+(6, 55),
+(6, 56),
+(6, 58),
+(6, 59),
+(6, 82),
+(6, 128),
+(6, 176),
+(7, 11),
+(7, 12),
+(7, 30),
+(7, 62),
+(7, 70),
+(7, 71),
+(7, 96),
+(7, 124),
+(7, 130),
+(7, 164),
+(7, 166),
+(8, 7),
+(8, 8),
+(8, 9),
+(8, 17),
+(8, 36),
+(8, 37),
+(8, 68),
+(8, 80),
+(8, 102),
+(8, 106),
+(8, 144),
+(9, 1),
+(9, 15),
+(9, 16),
+(9, 38),
+(9, 39),
+(9, 48),
+(9, 82),
+(9, 104),
+(9, 124),
+(9, 125),
+(9, 126),
+(9, 132),
+(9, 138),
+(9, 172),
+(10, 5),
+(10, 6),
+(10, 18),
+(10, 22),
+(10, 23),
+(10, 44),
+(10, 50),
+(10, 74),
+(10, 75),
+(10, 86),
+(10, 92),
+(10, 100),
+(10, 146),
+(11, 9),
+(11, 20),
+(11, 21),
+(11, 24),
+(11, 30),
+(11, 31),
+(11, 60),
+(11, 118),
+(11, 122),
+(11, 144),
+(11, 154),
+(11, 164),
+(11, 165),
+(11, 168),
+(11, 180),
+(12, 7),
+(12, 8),
+(12, 13),
+(12, 26),
+(12, 28),
+(12, 52),
+(12, 58),
+(12, 62),
+(12, 68),
+(12, 69),
+(12, 184),
+(13, 1),
+(13, 2),
+(13, 3),
+(13, 11),
+(13, 17),
+(13, 36),
+(13, 78),
+(13, 79),
+(13, 80),
+(13, 96),
+(13, 108),
+(13, 109),
+(13, 110),
+(13, 140),
+(14, 56),
+(14, 116),
+(14, 136),
+(14, 158),
+(14, 160),
+(15, 9),
+(15, 10),
+(15, 32),
+(15, 84),
+(15, 85),
+(15, 86),
+(15, 94),
+(15, 98),
+(15, 106),
+(15, 120),
+(15, 121),
+(15, 162),
+(15, 176),
+(15, 194),
+(15, 198);
+
+SELECT * FROM logros_usuarios;
+
 
 
 
