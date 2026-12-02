@@ -34,7 +34,17 @@ VALUES
 
 SELECT * FROM usuarios;
 
-
+/* ============================================================================
+   Catálogo de videojuegos (100 registros)
+   ----------------------------------------------------------------------------
+   - Propósito: Poblar la tabla base 'catalogo_steam' con títulos reales de 
+     distintos géneros, épocas (2004-2025) y rangos de precio/almacenamiento.
+   - Clave primaria (PK): Se omite en el INSERT porque es autoincremental.
+   - Control de errores: Se usa INSERT IGNORE para evitar fallos si el script 
+     se ejecuta más de una vez (omite registros duplicados).
+   - Sintaxis especial: Las comillas simples dentro de los títulos (ej. 
+     'Baldur''s Gate 3') se escriben dobles ('') para no cortar la cadena SQL.
+============================================================================ */
 INSERT IGNORE INTO catalogo_steam
 (titulo, desarrollador, fecha_lanzamiento, almacenamiento, precio_base)
 VALUES
@@ -89,7 +99,7 @@ VALUES
 ('Ori and the Blind Forest', 'Moon Studios', '2015-03-11', '8 GB', 19.99),
 ('BattleBit Remastered', 'SgtOkiDoki', '2023-06-15', '2 GB', 14.99),
 ('Slime Rancher', 'Monomi Park', '2017-08-01', '1 GB', 19.99),
-('Schedule I', 'Greenhouse Games', '2023-05-12', '4 GB', 12.99),
+('Schedule I', 'TVGS', '2025-03-24', '8 GB', 19.99),
 ('Super Meat Boy', 'Team Meat', '2010-11-30', '300 MB', 14.99),
 ('Amnesia: The Dark Descent', 'Frictional Games', '2010-09-08', '3 GB', 19.99),
 ('Hollow Knight', 'Team Cherry', '2017-02-24', '9 GB', 14.99),
@@ -155,16 +165,16 @@ VALUES
 (8, 25),
 (9, 50),
 (10, 35),
-(11, 75), -- Portal 2 (Clásico de Valve, descuento alto)
-(12, 80), -- Left 4 Dead 2 (Clásico multijugador muy rebajado)
-(13, 80), -- Portal (Clásico de puzles)
-(14, 60), -- Dying Light (Juego de acción/supervivencia de precio medio)
-(15, 25), -- Vampire Survivors (Juego indie muy económico, menor porcentaje)
-(16, 80), -- Half-Life 2 (Clásico histórico)
-(17, 50), -- Subnautica (Aventura de supervivencia)
-(18, 75), -- Crypt of the NecroDancer (Indie clásico con buena rebaja)
-(19, 70), -- The Witcher 3: Wild Hunt (RPG grande que suele tener excelentes ofertas)
-(20, 50), -- Slay the Spire (Roguelike de cartas muy popular)
+(11, 75),
+(12, 80),
+(13, 80),
+(14, 60),
+(15, 25),
+(16, 80),
+(17, 50),
+(18, 75),
+(19, 70),
+(20, 50),
 (21, 20),
 (22, 0),
 (23, 65),
@@ -518,171 +528,171 @@ VALUES
 (4, 48, 6),
 (4, 50, 3),
 (4, 99, 1),
-(5, 2, 2),   -- Baldur's Gate 3 (Terminado)
-(5, 18, 3),  -- Crypt of the NecroDancer (Pendiente)
-(5, 25, 1),  -- Celeste (Cinta Azul)
-(5, 53, 5),  -- Amnesia: The Dark Descent (No Instalado)
-(5, 55, 2),  -- Hollow Knight (Terminado)
-(5, 56, 3),  -- GRIS (Pendiente)
-(5, 60, 6),  -- Outer Wilds (Wishlist)
-(5, 71, 1),  -- Detroit: Become Human (Cinta Azul)
-(5, 77, 6),  -- The Stanley Parable (Wishlist)
-(5, 78, 4),  -- Hotline Miami (Oculto)
-(5, 82, 3),  -- Outlast (Pendiente)
-(5, 90, 5),  -- Risk of Rain Returns (No Instalado)
-(5, 91, 1),  -- Grim Dawn (Cinta Azul)
-(5, 96, 6),  -- The Binding of Isaac (Wishlist)
-(5, 100, 2), -- Kingdom Two Crowns (Terminado)
-(6, 7, 2),   -- Terraria (Terminado)
-(6, 14, 3),  -- Dying Light (Pendiente)
-(6, 15, 1),  -- Vampire Survivors (Cinta Azul)
-(6, 20, 2),  -- Slay the Spire (Terminado)
-(6, 28, 1),  -- The Binding of Isaac: Rebirth (Cinta Azul)
-(6, 29, 3),  -- Cookie Clicker (Pendiente)
-(6, 30, 1),  -- Brotato (Cinta Azul)
-(6, 42, 2),  -- Dead Cells (Terminado)
-(6, 65, 3),  -- Bloons TD 6 (Pendiente)
-(6, 75, 6),  -- Balatro (Wishlist)
-(6, 88, 5),  -- Subnautica: Below Zero (No Instalado)
-(6, 89, 4),  -- Plants vs. Zombies: Game of the Year (Oculto)
-(6, 92, 5),  -- Cat Quest (No Instalado)
-(6, 93, 6),  -- Cat Quest II (Wishlist)
-(6, 94, 6),  -- Cat Quest III (Wishlist)
-(7, 6, 1),   -- Cyberpunk 2077 (Cinta Azul)
-(7, 16, 2),  -- Half-Life 2 (Terminado)
-(7, 32, 3),  -- Code Vein (Pendiente)
-(7, 36, 1),  -- Halo: The Master Chief Collection (Cinta Azul)
-(7, 49, 2),  -- Ori and the Blind Forest (Terminado)
-(7, 62, 5),  -- BioShock Infinite (No Instalado)
-(7, 63, 3),  -- Cuphead (Pendiente)
-(7, 66, 4),  -- Mirror's Edge (Oculto)
-(7, 69, 5),  -- Just Cause 3 (No Instalado)
-(7, 83, 2),  -- Doom (Terminado)
-(7, 84, 3),  -- Battlefield 1 (Pendiente)
-(7, 86, 6),  -- Dead Space (Wishlist)
-(7, 98, 6),  -- Chained Together (Wishlist)
-(7, 12, 5),  -- Left 4 Dead 2 (No Instalado)
-(7, 50, 6),  -- BattleBit Remastered (Wishlist)
-(8, 4, 1),   -- Monster Hunter Rise (Cinta Azul)
-(8, 5, 2),   -- Fallout: New Vegas (Terminado)
-(8, 9, 3),   -- To the Moon (Pendiente)
-(8, 19, 1),  -- The Witcher 3: Wild Hunt (Cinta Azul)
-(8, 35, 2),  -- Monster Hunter World (Terminado)
-(8, 41, 3),  -- Red Dead Redemption 2 (Pendiente)
-(8, 47, 5),  -- A Way Out (No Instalado)
-(8, 51, 6),  -- Slime Rancher (Wishlist)
-(8, 52, 4),  -- Schedule I (Oculto)
-(8, 54, 3),  -- Super Meat Boy (Pendiente)
-(8, 57, 5),  -- Stellaris (No Instalado)
-(8, 59, 6),  -- Mount & Blade II: Bannerlord (Wishlist)
-(8, 73, 2),  -- Left 4 Dead (Terminado)
-(8, 74, 5),  -- Spore (No Instalado)
-(8, 80, 6),  -- Cities in Motion (Wishlist)
-(9, 1, 2),   -- Elden Ring (Terminado)
-(9, 8, 1),   -- Hades (Cinta Azul)
-(9, 20, 1),  -- Slay the Spire (Cinta Azul)
-(9, 25, 2),  -- Celeste (Terminado)
-(9, 34, 6),  -- Hades II (Wishlist)
-(9, 42, 3),  -- Dead Cells (Pendiente)
-(9, 53, 2),  -- Super Meat Boy (Terminado)
-(9, 63, 1),  -- Cuphead (Cinta Azul)
-(9, 64, 2),  -- Dark Souls III (Terminado)
-(9, 67, 3),  -- Age of Empires II: Definitive Edition (Pendiente)
-(9, 70, 3),  -- Nine Sols (Pendiente)
-(9, 76, 6),  -- Balatro (Wishlist)
-(9, 84, 5),  -- Hotline Miami (No Instalado)
-(9, 87, 3),  -- Tails of Iron (Pendiente)
-(9, 97, 6),  -- Age of Mythology: Retold (Wishlist)
-(10, 3, 1),  -- Stardew Valley (Cinta Azul)
-(10, 10, 2), -- Grand Theft Auto V (Terminado)
-(10, 12, 1), -- Left 4 Dead 2 (Cinta Azul)
-(10, 23, 3), -- Deep Rock Galactic (Pendiente)
-(10, 26, 2), -- Phasmophobia (Terminado)
-(10, 38, 1), -- Among Us (Cinta Azul)
-(10, 39, 5), -- Garry's Mod (No Instalado)
-(10, 44, 3), -- The Forest (Pendiente)
-(10, 46, 5), -- Don't Starve Together (No Instalado)
-(10, 47, 2), -- A Way Out (Terminado)
-(10, 51, 3), -- Slime Rancher (Pendiente)
-(10, 52, 6), -- Schedule I (Wishlist)
-(10, 65, 5), -- Bloons TD 6 (No Instalado)
-(10, 74, 4), -- Spore (Oculto)
-(10, 99, 6), -- Chained Together (Wishlist)
-(11, 5, 3),  -- Fallout: New Vegas (Pendiente)
-(11, 11, 1), -- Portal 2 (Cinta Azul)
-(11, 13, 2), -- Portal (Terminado)
-(11, 16, 1), -- Half-Life 2 (Cinta Azul)
-(11, 31, 2), -- Papers, Please (Terminado)
-(11, 48, 6), -- Barotrauma (Wishlist)
-(11, 60, 2), -- Outer Wilds (Terminado)
-(11, 62, 3), -- BioShock Infinite (Pendiente)
-(11, 66, 5), -- Mirror's Edge (No Instalado)
-(11, 72, 5), -- Grand Theft Auto IV (No Instalado)
-(11, 73, 4), -- Left 4 Dead (Oculto)
-(11, 78, 3), -- Borderlands 2 (Pendiente)
-(11, 83, 1), -- The Stanley Parable (Cinta Azul)
-(11, 85, 2), -- Doom (Terminado)
-(11, 91, 4), -- Plants vs. Zombies: Game of the Year (Oculto)
-(12, 4, 1),  -- Monster Hunter Rise (Cinta Azul)
-(12, 7, 2),  -- Terraria (Terminado)
-(12, 14, 2), -- Dying Light (Terminado)
-(12, 15, 3), -- Vampire Survivors (Pendiente)
-(12, 27, 2), -- Risk of Rain 2 (Terminado)
-(12, 28, 5), -- The Binding of Isaac: Rebirth (No Instalado)
-(12, 30, 3), -- Brotato (Pendiente)
-(12, 32, 3), -- Code Vein (Pendiente)
-(12, 33, 6), -- Monster Hunter Wilds (Wishlist)
-(12, 35, 1), -- Monster Hunter World (Cinta Azul)
-(12, 68, 6), -- KINGDOM HEARTS -HD 1.5+2.5 ReMIX- (Wishlist)
-(12, 75, 5), -- Titan Quest (No Instalado)
-(12, 92, 6), -- Risk of Rain Returns (Wishlist)
-(12, 93, 3), -- Grim Dawn (Pendiente)
-(12, 96, 5), -- Cat Quest III (No Instalado)
-(13, 1, 1),  -- Elden Ring (Cinta Azul)
-(13, 2, 3),  -- Baldur's Gate 3 (Pendiente)
-(13, 6, 3),  -- Cyberpunk 2077 (Pendiente)
-(13, 9, 2),  -- To the Moon (Terminado)
-(13, 19, 2), -- The Witcher 3: Wild Hunt (Terminado)
-(13, 24, 6), -- Disco Elysium (Wishlist)
-(13, 40, 1), -- God of War (Cinta Azul)
-(13, 41, 2), -- Red Dead Redemption 2 (Terminado)
-(13, 49, 2), -- Ori and the Blind Forest (Terminado)
-(13, 55, 1), -- Hollow Knight (Cinta Azul)
-(13, 56, 2), -- GRIS (Terminado)
-(13, 70, 6), -- Nine Sols (Wishlist)
-(13, 71, 3), -- Detroit: Become Human (Pendiente)
-(13, 77, 5), -- Mafia: Definitive Edition (No Instalado)
-(13, 88, 6), -- Tails of Iron 2: Whiskers of Winter (Wishlist)
-(14, 17, 5), -- Subnautica (No Instalado)
-(14, 21, 5), -- RimWorld (No Instalado)
-(14, 22, 6), -- Factorio (Wishlist)
-(14, 29, 3), -- Cookie Clicker (Pendiente)
-(14, 37, 5), -- Cities: Skylines (No Instalado)
-(14, 45, 6), -- Satisfactory (Wishlist)
-(14, 57, 5), -- Stellaris (No Instalado)
-(14, 58, 6), -- Cities: Skylines II (Wishlist)
-(14, 59, 3), -- Mount & Blade II: Bannerlord (Pendiente)
-(14, 69, 4), -- Just Cause 3 (Oculto)
-(14, 79, 5), -- XCOM 2 (No Instalado)
-(14, 80, 4), -- Cities in Motion (Oculto)
-(14, 81, 3), -- Euro Truck Simulator 2 (Pendiente)
-(14, 94, 5), -- Cat Quest (No Instalado)
-(14, 95, 6), -- Cat Quest II (Wishlist)
-(15, 5, 1),  -- Fallout: New Vegas (Cinta Azul)
-(15, 17, 2), -- Subnautica (Terminado)
-(15, 36, 5), -- Halo: The Master Chief Collection (No Instalado)
-(15, 43, 1), -- Project Zomboid (Cinta Azul)
-(15, 44, 2), -- The Forest (Terminado)
-(15, 48, 3), -- Barotrauma (Pendiente)
-(15, 50, 4), -- BattleBit Remastered (Oculto)
-(15, 54, 2), -- Amnesia: The Dark Descent (Terminado)
-(15, 61, 1), -- Metro Exodus (Cinta Azul)
-(15, 82, 2), -- Outlast (Terminado)
-(15, 86, 5), -- Battlefield 1 (No Instalado)
-(15, 89, 3), -- Dead Space (Pendiente)
-(15, 90, 6), -- Subnautica: Below Zero (Wishlist)
-(15, 98, 4), -- The Binding of Isaac (Oculto)
-(15, 100, 3); -- Kingdom Two Crowns (Pendiente)
+(5, 2, 2),
+(5, 18, 3),
+(5, 25, 1),
+(5, 53, 5),
+(5, 55, 2),
+(5, 56, 3),
+(5, 60, 6),
+(5, 71, 1),
+(5, 77, 6),
+(5, 78, 4),
+(5, 82, 3),
+(5, 90, 5),
+(5, 91, 1),
+(5, 96, 6),
+(5, 100, 2),
+(6, 7, 2),
+(6, 14, 3),
+(6, 15, 1),
+(6, 20, 2),
+(6, 28, 1),
+(6, 29, 3),
+(6, 30, 1),
+(6, 42, 2),
+(6, 65, 3),
+(6, 75, 6),
+(6, 88, 5),
+(6, 89, 4),
+(6, 92, 5),
+(6, 93, 6),
+(6, 94, 6),
+(7, 6, 1),
+(7, 16, 2),
+(7, 32, 3),
+(7, 36, 1),
+(7, 49, 2),
+(7, 62, 5),
+(7, 63, 3),
+(7, 66, 4),
+(7, 69, 5),
+(7, 83, 2),
+(7, 84, 3),
+(7, 86, 6),
+(7, 98, 6),
+(7, 12, 5),
+(7, 50, 6),
+(8, 4, 1),
+(8, 5, 2),
+(8, 9, 3),
+(8, 19, 1),
+(8, 35, 2),
+(8, 41, 3),
+(8, 47, 5),
+(8, 51, 6),
+(8, 52, 4),
+(8, 54, 3),
+(8, 57, 5),
+(8, 59, 6),
+(8, 73, 2),
+(8, 74, 5),
+(8, 80, 6),
+(9, 1, 2),
+(9, 8, 1),
+(9, 20, 1),
+(9, 25, 2),
+(9, 34, 6),
+(9, 42, 3),
+(9, 53, 2),
+(9, 63, 1),
+(9, 64, 2),
+(9, 67, 3),
+(9, 70, 3),
+(9, 76, 6),
+(9, 84, 5),
+(9, 87, 3),
+(9, 97, 6),
+(10, 3, 1),
+(10, 10, 2),
+(10, 12, 1),
+(10, 23, 3),
+(10, 26, 2),
+(10, 38, 1),
+(10, 39, 5),
+(10, 44, 3),
+(10, 46, 5),
+(10, 47, 2),
+(10, 51, 3),
+(10, 52, 6),
+(10, 65, 5),
+(10, 74, 4),
+(10, 99, 6),
+(11, 5, 3),
+(11, 11, 1),
+(11, 13, 2),
+(11, 16, 1),
+(11, 31, 2),
+(11, 48, 6),
+(11, 60, 2),
+(11, 62, 3),
+(11, 66, 5),
+(11, 72, 5),
+(11, 73, 4),
+(11, 78, 3),
+(11, 83, 1),
+(11, 85, 2),
+(11, 91, 4),
+(12, 4, 1),
+(12, 7, 2),
+(12, 14, 2),
+(12, 15, 3),
+(12, 27, 2),
+(12, 28, 5),
+(12, 30, 3),
+(12, 32, 3),
+(12, 33, 6),
+(12, 35, 1),
+(12, 68, 6),
+(12, 75, 5),
+(12, 92, 6),
+(12, 93, 3),
+(12, 96, 5),
+(13, 1, 1),
+(13, 2, 3),
+(13, 6, 3),
+(13, 9, 2),
+(13, 19, 2),
+(13, 24, 6),
+(13, 40, 1),
+(13, 41, 2),
+(13, 49, 2),
+(13, 55, 1),
+(13, 56, 2),
+(13, 70, 6),
+(13, 71, 3),
+(13, 77, 5),
+(13, 88, 6),
+(14, 17, 5),
+(14, 21, 5),
+(14, 22, 6),
+(14, 29, 3),
+(14, 37, 5),
+(14, 45, 6),
+(14, 57, 5),
+(14, 58, 6),
+(14, 59, 3),
+(14, 69, 4),
+(14, 79, 5),
+(14, 80, 4),
+(14, 81, 3),
+(14, 94, 5),
+(14, 95, 6),
+(15, 5, 1),
+(15, 17, 2),
+(15, 36, 5),
+(15, 43, 1),
+(15, 44, 2),
+(15, 48, 3),
+(15, 50, 4),
+(15, 54, 2),
+(15, 61, 1),
+(15, 82, 2),
+(15, 86, 5),
+(15, 89, 3),
+(15, 90, 6),
+(15, 98, 4),
+(15, 100, 3);
 
 SELECT * FROM catalogo_usuarios;
 
