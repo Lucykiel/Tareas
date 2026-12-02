@@ -33,11 +33,23 @@ FROM logros AS l
 JOIN catalogo_steam AS cs ON cs.pk_videojuego = l.fk_videojuego
 ORDER BY l.pk_logro ASC;
 
+-- CONSULTA: Practica funciones
 
--- Uso de funciones: UPPER, ROUND, LENGTH, CURRENT_DATE, DATEDIFF, etc.
 SELECT UPPER(titulo) AS titulo_mayus,
 ROUND(precio_base, 1) AS precio_redondeado,
 LENGTH(desarrollador) AS tamano_nombre_dev,
 DATEDIFF(CURRENT_DATE, fecha_lanzamiento) AS dias_desde_lanzamiento
 FROM catalogo_steam;
+
+-- CONSULTA: Mostrar todo el dinero que han gastado cada usuario, en sus videojuegos
+
+SELECT DISTINCT u.alias,
+SUM(CS.precio_base) OVER(PARTITION BY u.pk_usuario) AS Gasto_Total
+FROM usuarios AS u
+JOIN catalogo_usuarios AS cu ON cu.fk_usuario = u.pk_usuario
+JOIN catalogo_steam AS cs ON cs.pk_videojuego = cu.fk_videojuego;
+
+
+
+
 
