@@ -48,4 +48,35 @@ ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS promedio_movil_3
 FROM pago
 ORDER BY fecha_pago, id_transaccion;
 
+-- Ejercicio 5: Suma deslizante por grupo (N PRECEDING)
+-- Haz una vista, denominada view_producto_gama, que muestre todos los productos de la
+-- tabla producto junto con el nombre de su gama desde la tabla gama.
+-- A partir de esta vista (view_producto_gama), muestra pk_producto, nombre, gama, precio_venta
+-- y una columna suma_3_gama con la suma del precio_venta de la fila actual y de las 2 filas
+-- anteriores dentro de su misma gama, ordenadas de menor a mayor por precio_venta y
+-- desempatando por el pk_producto.
+
+CREATE OR REPLACE VIEW view_producto_gama AS
+SELECT pr.nombre, gp.gama, pr.pk_producto, pr.precio_venta
+FROM producto AS pr
+JOIN gama_producto AS gp ON gp.pk_gama = pr.fk_gama;
+
+
+SELECT vpg.pk_producto, vpg.nombre, vpg.gama, vpg.precio_venta,
+SUM(vpg.precio_venta) OVER(PARTITION BY gama
+ORDER BY precio_venta, pk_producto
+ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS suma_3_gama
+FROM view_producto_gama AS vpg
+ORDER BY gama, precio_venta, pk_producto;
+
+-- Ejercicio 6: Ranking dentro de una partición
+-- Sobre la vista view_producto_gama, del ejercicio anterior, muestra: pk_producto, nombre,
+-- gama, precio_venta y una columna ranking_precio_gama que asigne una posición de ranking
+-- sin saltos en caso de empate dentro de cada gama, ordenando los productos de mayor a menor precio_venta.
+
+SELECT vpg.pk_producto, vpg.nombre, vpg.gama, vpg.precio_venta,
+DENSE_RANK() OVER(PARTITION BY vpg.gama ORDER BY vpg.precio_venta DESC) AS ranking_precio_gama
+FROM view_producto_gama AS vpg
+ORDER BY vpg.gama, ranking_precio_gama;
+
 
