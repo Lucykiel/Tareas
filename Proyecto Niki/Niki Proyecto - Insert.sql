@@ -34,6 +34,7 @@ VALUES
 
 SELECT * FROM usuarios;
 
+
 /* ============================================================================
    Catálogo de videojuegos (100 registros)
    ----------------------------------------------------------------------------
@@ -152,6 +153,16 @@ VALUES
 SELECT * FROM catalogo_steam;
 
 
+/* ============================================================================
+   Registro de promociones y descuentos activos
+   ----------------------------------------------------------------------------
+- Propósito: Poblar la tabla 'promociones' asociando porcentajes de descuento 
+     a los videojuegos mediante su clave foránea (fk_videojuego).
+- Nota de diseño: Se omiten temporalmente las columnas de fechas en este lote 
+     mientras se implementa un procedimiento almacenado de automatización.
+- Control de errores: Se utiliza INSERT IGNORE para mantener la integridad 
+     en ejecuciones repetidas del script.
+============================================================================ */
 INSERT IGNORE INTO promociones
 (fk_videojuego, porcentaje_descuento)
 VALUES
@@ -259,6 +270,16 @@ VALUES
 SELECT * FROM promociones;
 
 
+/* ============================================================================
+   Catálogo de logros por videojuego (199 registros)
+   ----------------------------------------------------------------------------
+- Propósito: Poblar la tabla 'logros' con desafíos reales asociados a cada uno 
+     de los 100 títulos del catálogo mediante su clave foránea (fk_videojuego).
+- Métricas: El campo 'rareza_global' representa el porcentaje histórico de 
+     jugadores que han desbloqueado cada logro (valores decimales de 0.01 a 100).
+- Control de errores: Se utiliza INSERT IGNORE para evitar duplicados en 
+     múltiples ejecuciones y doble comilla simple ('') en textos con apóstrofos.
+============================================================================ */
 INSERT IGNORE INTO logros
 (fk_videojuego, nombre_logro, descripción, rareza_global)
 VALUES
@@ -465,6 +486,18 @@ VALUES
 SELECT * FROM logros;
 
 
+/* ============================================================================
+   Relación de bibliotecas personales de usuarios (catalogo_usuarios)
+   ----------------------------------------------------------------------------
+- Propósito: Poblar la tabla intermedia 'catalogo_usuarios' conectando a cada 
+     usuario (fk_usuario) con los juegos de su biblioteca (fk_videojuego) y 
+     su estatus actual (fk_estado).
+- Nota de diseño: Las columnas opcionales de fechas de adquisición, horas jugadas 
+     y última sesión se omiten temporalmente en este lote a la espera de integrar 
+     una lógica automatizada y procedural.
+- Control de errores: Se utiliza INSERT IGNORE para prevenir fallos por 
+     duplicidad de claves primarias compuestas (usuario-videojuego).
+============================================================================ */
 INSERT IGNORE INTO catalogo_usuarios
 (fk_usuario, fk_videojuego, fk_estado)
 VALUES
@@ -697,6 +730,17 @@ VALUES
 SELECT * FROM catalogo_usuarios;
 
 
+/* ============================================================================
+   Registro de logros desbloqueados por usuario (logros_usuarios)
+   ----------------------------------------------------------------------------
+- Propósito: Poblar la tabla relacional 'logros_usuarios' vinculando a cada 
+     usuario (fk_usuario) con los logros específicos que ha conseguido (fk_logro).
+- Lógica de integridad: Esta inserción activa automáticamente el trigger 
+     'verificar_posesion_juego_logro', el cual valida que el usuario posea 
+     efectivamente el videojuego al que pertenece el logro en su catálogo personal.
+- Fechas y automatización: El campo 'fecha_desbloqueado' se completa por defecto 
+     con la fecha actual (CURRENT_DATE) mediante la restricción DEFAULT de la tabla.
+============================================================================ */
 INSERT IGNORE INTO logros_usuarios
 (fk_usuario, fk_logro)
 VALUES

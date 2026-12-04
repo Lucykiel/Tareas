@@ -1,6 +1,10 @@
 USE plataforma_steam;
 
--- CONSULTA: Vizualizar mejor la tabla Catalogo Usuarios
+-- ==============================================================================
+-- CONSULTA: Visualización detallada del catálogo de usuarios
+-- PROPÓSITO: Combinar múltiples tablas mediante INNER JOIN para mostrar 
+-- la relación entre el alias del usuario, el título del videojuego y su estado actual.
+-- ==============================================================================
 
 SELECT u.alias, cs.titulo, ev.nombre_estado 
 FROM catalogo_usuarios AS cu
@@ -24,8 +28,11 @@ FROM catalogo_steam AS cs
 LEFT JOIN catalogo_usuarios AS cu ON cs.pk_videojuego = cu.fk_videojuego
 WHERE cu.fk_videojuego IS NULL;
 
--- CONSULTA: Tabla Logros, vista completa
--- Se le agrego el simbolo de porcentaje, al numero entero de rareza global
+-- ==============================================================================
+-- CONSULTA: Listado completo de logros con formato de rareza
+-- PROPÓSITO: Vincular los logros con su respectivo videojuego y aplicar 
+-- funciones de cadena para formatear el valor numérico de la rareza global con el símbolo '%'.
+-- ==============================================================================
 
 SELECT l.pk_logro, cs.titulo, l.nombre_logro, l.descripción,
 CONCAT(TRIM(TRAILING '0' FROM TRIM(TRAILING '.' FROM CAST(l.rareza_global AS CHAR))), '%') AS rareza_global
@@ -33,7 +40,11 @@ FROM logros AS l
 JOIN catalogo_steam AS cs ON cs.pk_videojuego = l.fk_videojuego
 ORDER BY l.pk_logro ASC;
 
--- CONSULTA: Practica funciones
+-- ==============================================================================
+-- CONSULTA: Demostración de funciones nativas de MySQL
+-- PROPÓSITO: Aplicar diversas funciones de manipulación de cadenas, redondeo, 
+-- cálculo de longitudes y fechas (UPPER, ROUND, LENGTH, DATEDIFF).
+-- ==============================================================================
 
 SELECT UPPER(titulo) AS titulo_mayus,
 ROUND(precio_base, 1) AS precio_redondeado,
@@ -41,14 +52,91 @@ LENGTH(desarrollador) AS tamano_nombre_dev,
 DATEDIFF(CURRENT_DATE, fecha_lanzamiento) AS dias_desde_lanzamiento
 FROM catalogo_steam;
 
--- CONSULTA: Mostrar todo el dinero que han gastado cada usuario, en sus videojuegos
+-- ==============================================================================
+-- CONSULTA: Gasto total acumulado por usuario usando Funciones de Ventana
+-- PROPÓSITO: Utilizar una Window Function (SUM OVER PARTITION BY) para calcular 
+-- el monto total gastado por cada usuario en sus videojuegos.
+-- ==============================================================================
 
 SELECT DISTINCT u.alias,
-SUM(CS.precio_base) OVER(PARTITION BY u.pk_usuario) AS Gasto_Total
+CONCAT(TRIM(TRAILING '.' FROM CAST(SUM(CS.precio_base) OVER(PARTITION BY u.pk_usuario) AS CHAR)), ' €') AS gasto_total
 FROM usuarios AS u
 JOIN catalogo_usuarios AS cu ON cu.fk_usuario = u.pk_usuario
 JOIN catalogo_steam AS cs ON cs.pk_videojuego = cu.fk_videojuego;
 
+-- ==============================================================================
+-- CONSULTA: Catálogo económico (juegos de 20€ o menos)
+-- PROPÓSITO: Realizar una selección simple con filtrado y ordenamiento 
+-- alfabético para listar videojuegos accesibles, formateando el precio con 
+-- símbolo de moneda.
+-- ==============================================================================
+
+SELECT pk_videojuego, titulo,
+CONCAT(TRIM(TRAILING '0' FROM TRIM(TRAILING '.' FROM CAST(precio_base AS CHAR))), ' €') AS precio_base
+FROM catalogo_steam
+WHERE precio_base <= 20
+ORDER BY titulo;
+
+-- ==============================================================================
+-- CONSULTA: Videojuegos con precio superior al promedio de su desarrollador (CTE)
+-- PROPÓSITO: Sustituir el uso de una subconsulta correlacionada mediante una 
+-- Expresión de Tabla Común (CTE) que calcula previamente el precio medio por 
+-- estudio, identificando los títulos más costosos dentro de cada desarrolladora.
+-- ==============================================================================
+
+WITH precio_promedio_desarrollador AS(
+SELECT desarrollador,
+CONCAT(TRIM(TRAILING '.' FROM CAST(ROUND(AVG(precio_base), 2) AS CHAR)), ' €') AS precio_promedio
+FROM catalogo_steam
+GROUP BY desarrollador
+)
+SELECT cs.titulo, cs.desarrollador,
+CONCAT(TRIM(TRAILING '.' FROM CAST(cs.precio_base AS CHAR)), ' €') AS precio_base, pd.precio_promedio
+FROM catalogo_steam AS cs
+JOIN precio_promedio_desarrollador AS pd ON cs.desarrollador = pd.desarrollador
+WHERE cs.precio_base > pd.precio_promedio;
+
+-- ==============================================================================
+-- CONSULTA: Conteo de videojuegos por desarrollador
+-- PROPÓSITO: Agrupar los títulos del catálogo por su estudio desarrollador y 
+-- utilizar la función de agregación COUNT para calcular el total de videojuegos 
+-- que ha lanzado cada empresa en la plataforma.
+-- ==============================================================================
+
+SELECT desarrollador, COUNT(*) AS total_videojuego
+FROM catalogo_steam
+GROUP BY desarrollador
+ORDER BY total_videojuego DESC;
+
+-- ==============================================================================
+-- CONSULTA: Cálculo de precios con descuento promocional
+-- PROPÓSITO: Relacionar el catálogo con la tabla de promociones mediante un JOIN 
+-- y calcular matemáticamente el precio final aplicando el porcentaje de descuento.
+-- ==============================================================================
+
+SELECT cs.pk_videojuego, cs.titulo, cs.desarrollador,
+CONCAT(TRIM(TRAILING '0' FROM TRIM(TRAILING '.' FROM CAST(cs.precio_base AS CHAR))), ' €') AS precio_base,
+CONCAT(TRIM(TRAILING '.' FROM CAST(p.porcentaje_descuento AS CHAR)), '%') AS porcentaje_descuento,
+CONCAT(TRIM(TRAILING '.' FROM CAST(ROUND(cs.precio_base * (1 - p.porcentaje_descuento / 100), 2) AS CHAR)), ' €') AS precio_descuento
+FROM catalogo_steam AS cs
+JOIN promociones AS p ON p.fk_videojuego = cs.pk_videojuego;
+
+-- ==============================================================================
+-- CONSULTA 10: Clasificación de videojuegos por rango de precio (CASE)
+-- PROPÓSITO: Utilizar una estructura condicional CASE para categorizar
+-- los videojuegos en niveles comerciales (Económico, Moderado, Premium) 
+-- según su precio base.
+-- ==============================================================================
+
+SELECT titulo,
+CONCAT(TRIM(TRAILING '0' FROM TRIM(TRAILING '.' FROM CAST(precio_base AS CHAR))), ' €') AS precio,
+CASE WHEN precio_base = 0 THEN 'Gratuito (Free-to-Play)'
+WHEN precio_base BETWEEN 0.01 AND 20 THEN 'Económico'
+WHEN precio_base BETWEEN 20.01 AND 50 THEN 'Moderado'
+ELSE 'Premium / AAA'
+END AS categoria_precio
+FROM catalogo_steam
+ORDER BY precio_base DESC;
 
 
 
