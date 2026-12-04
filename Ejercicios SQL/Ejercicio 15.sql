@@ -47,7 +47,7 @@ SET v_bono = 0.00;
 IF MONTH(p_fecha_nacimiento) = p_mes THEN
     SET v_bono = v_bono + 500.00;
 END IF;
-IF MONTH(p_fecha_contrato) = p_mes THEN
+IF MONTH(p_fecha_contrato) = p_mes AND YEAR(p_fecha_contrato) < YEAR(CURRENT_DATE()) THEN
     SET v_bono = v_bono + (p_sueldo * 0.10);
 END IF;
 RETURN v_bono;
@@ -63,6 +63,43 @@ FROM empleado
 WHERE MONTH(fecha_nacimiento) = MONTH(CURRENT_DATE()) OR MONTH(fecha_contrato) = MONTH(CURRENT_DATE())
 ORDER BY bono DESC;
 
+CREATE OR REPLACE VIEW vista_bonos_del_mes AS
+SELECT 
+    pk_empleado AS codigo_empleado,
+    CONCAT(nombre, ' ', apellido) AS nombre_completo,
+    MONTH(CURRENT_DATE()) AS mes_actual,
+    sueldo,
+    fecha_contrato,
+    fecha_nacimiento,
+    fx_bonos_mes(MONTH(CURRENT_DATE()), fecha_nacimiento, fecha_contrato, sueldo) AS bono
+FROM empleado
+WHERE fx_bonos_mes(MONTH(CURRENT_DATE()), fecha_nacimiento, fecha_contrato, sueldo) > 0
+ORDER BY bono DESC;
+
+SELECT * FROM vista_bonos_del_mes;
+
+
+-- Utilizando la Base de Datos jardinería:
+-- Ejercicio 3: Stored Procedure sp_mayor_limite_credito(IN lc)
+-- Crea un Stored Procedure que devuelva el nombre de los clientes con un límite de Crédito
+-- superior al argumento lc del Stored Procedure.
+USE jardineria;
+
+DELIMITER --
+
+DROP PROCEDURE IF EXISTS sp_mayor_limite_credito --
+
+CREATE PROCEDURE sp_mayor_limite_credito(IN p_lc NUMERIC(15,2))
+BEGIN
+    SELECT nombre_cliente, limite_credito
+    FROM cliente
+    WHERE limite_credito > p_lc
+    ORDER BY limite_credito DESC;
+END --
+
+DELIMITER ;
+
+CALL sp_mayor_limite_credito(50000.00);
 
 
 
