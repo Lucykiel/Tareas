@@ -54,3 +54,7 @@ DO
 
 DELIMITER ;
 
+CALL mantenimiento_plataforma_steam();
+SELECT * FROM log_mantenimiento;
+
+
