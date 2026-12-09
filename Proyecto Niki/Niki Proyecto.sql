@@ -131,6 +131,55 @@ END //
 
 DELIMITER ;
 
+DELIMITER //
+
+-- 1. Calcula el precio final aplicando un porcentaje de descuento, funcion UDF 1
+CREATE FUNCTION calcular_precio_descuento(
+    p_precio DECIMAL(5,2),
+    p_descuento TINYINT UNSIGNED
+)
+RETURNS DECIMAL(6,2)
+DETERMINISTIC
+BEGIN
+    DECLARE v_precio DECIMAL(6,2);
+    DECLARE v_desc TINYINT UNSIGNED;
+
+    SET v_precio = COALESCE(p_precio, 0.00);
+    SET v_desc = LEAST(COALESCE(p_descuento, 0), 100);
+
+    RETURN ROUND(v_precio * (1 - (v_desc / 100)), 2);
+END //
+
+-- 2. Calcula el porcentaje de logros desbloqueados por un usuario en un videojuego, funcion UDF 2
+CREATE FUNCTION porcentaje_logros_usuario(
+    p_usuario INT,
+    p_videojuego INT
+)
+RETURNS DECIMAL(5,2)
+READS SQL DATA
+BEGIN
+    DECLARE v_total_logros INT DEFAULT 0;
+    DECLARE v_logros_desbloqueados INT DEFAULT 0;
+
+    SELECT COUNT(*) INTO v_total_logros
+    FROM logros
+    WHERE fk_videojuego = p_videojuego;
+
+    IF v_total_logros = 0 THEN
+        RETURN 0.00;
+    END IF;
+
+    SELECT COUNT(*) INTO v_logros_desbloqueados
+    FROM logros_usuarios AS lu
+    JOIN logros AS l ON l.pk_logro = lu.fk_logro
+    WHERE lu.fk_usuario = p_usuario
+      AND l.fk_videojuego = p_videojuego;
+
+    RETURN ROUND((v_logros_desbloqueados / v_total_logros) * 100, 2);
+END //
+
+DELIMITER ;
+
 -- 1. Vista info_tablas (Estructura de columnas)
 CREATE OR REPLACE VIEW info_tablas AS
 SELECT 

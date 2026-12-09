@@ -138,6 +138,26 @@ END AS categoria_precio
 FROM catalogo_steam
 ORDER BY precio_base DESC;
 
+SELECT
+    cs.pk_videojuego,
+    cs.titulo,
+    cs.precio_base,
+    p.porcentaje_descuento,
+    calcular_precio_descuento(cs.precio_base, p.porcentaje_descuento) AS precio_final
+FROM catalogo_steam AS cs
+JOIN promociones AS p ON p.fk_videojuego = cs.pk_videojuego;
 
+-- Uso de porcentaje_logros_usuario sobre los juegos del catálogo de cada usuario
+SELECT
+    u.alias,
+    cs.titulo,
+    porcentaje_logros_usuario(cu.fk_usuario, cu.fk_videojuego) AS pct_logros
+FROM catalogo_usuarios AS cu
+JOIN usuarios AS u ON u.pk_usuario = cu.fk_usuario
+JOIN catalogo_steam AS cs ON cs.pk_videojuego = cu.fk_videojuego
+ORDER BY u.alias, pct_logros DESC;
+
+-- Justificación: los descuentos en una tienda como Steam tienen fecha de caducidad; ejecutar el mantenimiento cada día (o cada semana)
+-- mantiene vigentes los precios promocionales sin intervención manual y deja trazabilidad si falla alguna actualización.
 
 
