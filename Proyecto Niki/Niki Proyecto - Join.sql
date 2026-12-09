@@ -160,4 +160,35 @@ ORDER BY u.alias, pct_logros DESC;
 -- Justificación: los descuentos en una tienda como Steam tienen fecha de caducidad; ejecutar el mantenimiento cada día (o cada semana)
 -- mantiene vigentes los precios promocionales sin intervención manual y deja trazabilidad si falla alguna actualización.
 
+-- Vista 1: Catálogo general, ofertas y logros públicos
+CREATE OR REPLACE VIEW vista_catalogo_general AS
+SELECT cs.*,
+CONCAT(TRIM(TRAILING '.' FROM CAST(p.porcentaje_descuento AS CHAR)), '%') AS porcentaje_descuento,
+calcular_precio_descuento(cs.precio_base, COALESCE(p.porcentaje_descuento, 0)) AS precio_final
+FROM catalogo_steam AS cs
+JOIN promociones AS p ON p.fk_videojuego = cs.pk_videojuego
+AND (p.fecha_fin_oferta IS NULL OR p.fecha_fin_oferta >= CURRENT_DATE);
+
+SELECT * FROM vista_catalogo_general;
+
+-- Vista 2: Biblioteca personal de un usuario concreto ('jugador_01') sin estado 'Oculto'
+-- Sustituye 'jugador_01' por el alias exacto de uno de tus 15 usuarios
+CREATE OR REPLACE VIEW vista_mi_biblioteca AS
+SELECT
+    u.alias,
+    u.pais,
+    cs.titulo,
+    ev.nombre_estado,
+    cu.fecha_adquisicion,
+    cu.horas_jugadas,
+    cu.ultima_sesion,
+    porcentaje_logros_usuario(cu.fk_usuario, cu.fk_videojuego) AS pct_logros
+FROM catalogo_usuarios AS cu
+JOIN usuarios AS u ON u.pk_usuario = cu.fk_usuario
+JOIN catalogo_steam AS cs ON cs.pk_videojuego = cu.fk_videojuego
+JOIN estado_videojuego_usuarios AS ev ON ev.pk_estado = cu.fk_estado
+WHERE u.alias = 'KiritoSwords';
+
+
+
 
