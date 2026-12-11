@@ -1,15 +1,11 @@
 USE plataforma_steam;
 
--- Tabla auxiliar para dejar trazabilidad de las ejecuciones de mantenimiento
-CREATE TABLE IF NOT EXISTS log_mantenimiento (
-    pk_log INT AUTO_INCREMENT PRIMARY KEY,
-    fecha_ejecucion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    promociones_caducadas_reset INT NOT NULL DEFAULT 0,
-    estado VARCHAR(20) NOT NULL,
-    detalle VARCHAR(255) NOT NULL
-);
+SET GLOBAL event_scheduler = ON;
+SHOW GLOBAL VARIABLES LIKE 'event_scheduler';
 
 DELIMITER //
+
+DROP PROCEDURE IF EXISTS mantenimiento_plataforma_steam //
 
 CREATE PROCEDURE mantenimiento_plataforma_steam()
 BEGIN
@@ -21,8 +17,15 @@ BEGIN
         GET DIAGNOSTICS CONDITION 1 v_mensaje_error = MESSAGE_TEXT;
         ROLLBACK;
 
-        INSERT INTO log_mantenimiento (promociones_caducadas_reset, estado, detalle)
-        VALUES (0, 'ERROR', LEFT(CONCAT('Fallo en mantenimiento: ', v_mensaje_error), 255));
+        BEGIN
+            DECLARE CONTINUE HANDLER FOR SQLEXCEPTION BEGIN END;
+            INSERT INTO log_mantenimiento (promociones_caducadas_reset, estado, detalle)
+            VALUES (
+                0,
+                'ERROR',
+                LEFT(CONCAT('Fallo en mantenimiento: ', v_mensaje_error), 255)
+            );
+        END;
     END;
 
     START TRANSACTION;
@@ -46,11 +49,13 @@ BEGIN
     COMMIT;
 END //
 
-CREATE EVENT IF NOT EXISTS ev_mantenimiento_diario
+DROP EVENT IF EXISTS ev_mantenimiento_diario //
+
+CREATE EVENT ev_mantenimiento_diario
 ON SCHEDULE EVERY 1 DAY
 STARTS (CURRENT_DATE + INTERVAL 1 DAY + INTERVAL 3 HOUR)
 DO
-    CALL mantenimiento_plataforma_steam();
+    CALL mantenimiento_plataforma_steam() //
 
 DELIMITER ;
 

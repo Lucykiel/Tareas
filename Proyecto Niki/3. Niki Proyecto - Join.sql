@@ -34,7 +34,7 @@ WHERE cu.fk_videojuego IS NULL;
 -- funciones de cadena para formatear el valor numérico de la rareza global con el símbolo '%'.
 -- ==============================================================================
 
-SELECT l.pk_logro, cs.titulo, l.nombre_logro, l.descripción,
+SELECT l.pk_logro, cs.titulo, l.nombre_logro, l.descripcion,
 CONCAT(l.rareza_global, '%') AS rareza_global
 FROM logros AS l
 JOIN catalogo_steam AS cs ON cs.pk_videojuego = l.fk_videojuego
@@ -134,26 +134,25 @@ END AS categoria_precio
 FROM catalogo_steam
 ORDER BY precio_base DESC;
 
-
--- Funcion
--- Uso de porcentaje_logros_usuario sobre los juegos del catálogo de cada usuario
-SELECT
-    u.alias,
-    cs.titulo,
-    porcentaje_logros_usuario(cu.fk_usuario, cu.fk_videojuego) AS pct_logros
+-- ==============================================================================
+-- PRUEBA DE FUNCIÓN UDF: Cálculo de porcentaje de logros por usuario y juego
+-- PROPÓSITO: Invocar la función almacenada porcentaje_logros_usuario() sobre
+-- la biblioteca de cada jugador para verificar su funcionamiento y obtener el
+-- porcentaje real de logros desbloqueados en cada título adquirido.
+-- ==============================================================================
+SELECT u.alias, cs.titulo,
+porcentaje_logros_usuario(cu.fk_usuario, cu.fk_videojuego) AS pct_logros
 FROM catalogo_usuarios AS cu
 JOIN usuarios AS u ON u.pk_usuario = cu.fk_usuario
 JOIN catalogo_steam AS cs ON cs.pk_videojuego = cu.fk_videojuego
 ORDER BY u.alias, pct_logros DESC;
-
-
 
 -- Vista 1: Catálogo general y ofertas
 CREATE OR REPLACE VIEW vista_catalogo_general AS
 SELECT cs.pk_videojuego, cs.titulo, cs.desarrollador, cs.fecha_lanzamiento, cs.almacenamiento,
 CONCAT(TRIM(TRAILING '0' FROM TRIM(TRAILING '.' FROM CAST(cs.precio_base AS CHAR))), ' €') AS precio_base,
 CONCAT(TRIM(TRAILING '.' FROM CAST(p.porcentaje_descuento AS CHAR)), '%') AS porcentaje_descuento,
-CONCAT(TRIM(TRAILING '.' FROM CAST(ROUND(cs.precio_base * (1 - p.porcentaje_descuento / 100), 2) AS CHAR)), ' €') AS precio_descuento
+CONCAT(TRIM(TRAILING '.' FROM CAST(calcular_precio_descuento(cs.precio_base, p.porcentaje_descuento) AS CHAR)), ' €') AS precio_descuento
 FROM catalogo_steam AS cs
 JOIN promociones AS p ON p.fk_videojuego = cs.pk_videojuego
 AND (p.fecha_fin_oferta IS NULL OR p.fecha_fin_oferta >= CURRENT_DATE);

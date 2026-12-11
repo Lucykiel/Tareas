@@ -4,12 +4,12 @@ CREATE DATABASE IF NOT EXISTS plataforma_steam;
 USE plataforma_steam;
 
 -- Tabla auxiliar para dejar trazabilidad de las ejecuciones de mantenimiento
-CREATE TABLE IF NOT EXISTS log_mantenimiento (
-    pk_log INT AUTO_INCREMENT PRIMARY KEY,
-    fecha_ejecucion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    promociones_caducadas_reset INT NOT NULL DEFAULT 0,
-    estado VARCHAR(20) NOT NULL,
-    detalle VARCHAR(255) NOT NULL
+CREATE TABLE IF NOT EXISTS log_mantenimiento(
+pk_log INT AUTO_INCREMENT PRIMARY KEY,
+fecha_ejecucion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+promociones_caducadas_reset INT NOT NULL DEFAULT 0,
+estado VARCHAR(20) NOT NULL,
+detalle VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS usuarios(
